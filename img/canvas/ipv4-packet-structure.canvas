@@ -1,0 +1,31 @@
+{
+	"nodes":[
+		{"id":"b21c2d4f9a6e3b10","type":"group","x":-80,"y":-100,"width":1120,"height":520,"color":"6","label":"以太网帧中的 IPv4 包"},
+		{"id":"a7617294efb38065","type":"group","x":-40,"y":520,"width":680,"height":420,"color":"5","label":"IPv4 首部按 32 bit 一行理解"},
+		{"id":"a10f1c3e8b4d2a90","type":"text","text":"# IPv4 报文结构\n完整 IPv4 包 = IPv4 首部 + 数据部分；放进以太网帧时，外层还会有二层头和帧校验。","x":140,"y":-260,"width":620,"height":100,"color":"5"},
+		{"id":"c32d3e50ab7f4c21","type":"text","text":"以太网首部\n源/目的 MAC\nEtherType=0x0800","x":-40,"y":80,"width":180,"height":120,"color":"2"},
+		{"id":"d43e4f61bc805d32","type":"text","text":"IPv4 首部\n20-60 字节\n路由器逐跳读取","x":180,"y":80,"width":220,"height":120,"color":"5"},
+		{"id":"e54f5072cd916e43","type":"text","text":"数据部分 Payload\nTCP / UDP / ICMP\n以及更上层数据","x":440,"y":80,"width":360,"height":120,"color":"4"},
+		{"id":"f6506183dea27f54","type":"text","text":"以太网尾部\nFCS\n帧校验","x":840,"y":80,"width":160,"height":120,"color":"2"},
+		{"id":"b87283a5f0c49176","type":"text","text":"Version\n4 bit","x":-10,"y":580,"width":120,"height":60,"color":"5"},
+		{"id":"c98394b601d5a287","type":"text","text":"IHL\n首部长度","x":110,"y":580,"width":120,"height":60,"color":"5"},
+		{"id":"d094a5c712e6b398","type":"text","text":"DSCP/ECN\n服务质量","x":230,"y":580,"width":140,"height":60,"color":"5"},
+		{"id":"d65a0b2d784c19fe","type":"text","text":"Protocol\nTCP/UDP/ICMP","x":130,"y":720,"width":220,"height":60,"color":"4"},
+		{"id":"a327d8fa4519e6cb","type":"text","text":"Flags\nDF/MF","x":210,"y":650,"width":140,"height":60,"color":"3"},
+		{"id":"b438e90b562af7dc","type":"text","text":"Fragment Offset","x":350,"y":650,"width":260,"height":60,"color":"3"},
+		{"id":"e76b1c3e895d2a0f","type":"text","text":"Header Checksum","x":350,"y":730,"width":260,"height":50,"color":"5"},
+		{"id":"f216c7e93408d5ba","type":"text","text":"Identification","x":-10,"y":650,"width":220,"height":60,"color":"3"},
+		{"id":"c549fa1c673b08ed","type":"text","text":"TTL","x":-10,"y":720,"width":140,"height":60,"color":"2"},
+		{"id":"f87c2d4f9a6e3b10","type":"text","text":"Source IP Address","x":-10,"y":790,"width":620,"height":60,"color":"6"},
+		{"id":"a98d3e50ab7f4c21","type":"text","text":"Destination IP Address","x":-10,"y":860,"width":620,"height":60,"color":"6"},
+		{"id":"e105b6d823f7c4a9","type":"text","text":"Total Length\n首部+数据","x":370,"y":580,"width":240,"height":60,"color":"5"},
+		{"id":"b09e4f61bc805d32","type":"text","text":"Options + Padding\n可选；没有时首部就是 20 字节","x":-40,"y":980,"width":620,"height":80,"color":"1"},
+		{"id":"e3217294efb38065","type":"text","text":"# 阅读提示\n\n- **首部长度**：上面 5 行是固定基础首部，共 20 字节；有 Options 时首部可扩展到 60 字节。\n- **Total Length**：表示整个 IPv4 包长度，包含首部和数据部分。\n- **分片字段**：Identification 标识同一原始包，Flags 控制是否允许/是否还有分片，Fragment Offset 标明当前分片位置。\n- **Protocol**：说明 Payload 交给哪个上层协议处理，如 6→TCP，17→UDP，1→ICMP；TCP/UDP 端口仍在数据部分里的传输层首部中。\n- **路由转发**：普通路由器主要看目的 IP、TTL、分片信息和校验和，不依赖 TCP/UDP 端口。","x":740,"y":530,"width":440,"height":380,"color":"4"}
+	],
+	"edges":[
+		{"id":"a54394b601d5a287","fromNode":"c32d3e50ab7f4c21","fromSide":"right","toNode":"d43e4f61bc805d32","toSide":"left"},
+		{"id":"b654a5c712e6b398","fromNode":"d43e4f61bc805d32","fromSide":"right","toNode":"e54f5072cd916e43","toSide":"left"},
+		{"id":"c765b6d823f7c4a9","fromNode":"e54f5072cd916e43","fromSide":"right","toNode":"f6506183dea27f54","toSide":"left"},
+		{"id":"d876c7e93408d5ba","fromNode":"d43e4f61bc805d32","fromSide":"bottom","toNode":"a7617294efb38065","toSide":"top","label":"展开首部"}
+	]
+}

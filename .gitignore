@@ -1,0 +1,31 @@
+# 面试相关原始文件
+面试/**
+
+# 项目信息不能同步
+项目/**
+
+# 学习资料源码和外部资源
+study-resources/
+study-resource/
+
+# macOS 系统文件
+.DS_Store
+**/.DS_Store
+
+# 本地 Agent / Claude 配置与技能依赖
+.agents/
+.claude/
+AGENTS.md
+CLAUDE.md
+
+# Obsidian 本地工作区配置
+.obsidian/
+
+# 依赖目录
+node_modules/
+**/node_modules/
+
+# 个人沉淀、待整理和实战上下文
+agent-engineering-reports/
+待归档/
+实战/
