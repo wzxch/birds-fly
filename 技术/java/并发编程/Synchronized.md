@@ -1,5 +1,5 @@
 ---
-doc_id: 8b15dd981b
+doc_id: "8b15dd981b"
 ---
 
 # 1. 概述：synchronized 是什么
